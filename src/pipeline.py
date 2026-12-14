@@ -201,14 +201,14 @@ def clean_customers(raw: pd.DataFrame, log: CleaningLog | None = None) -> pd.Dat
     before = len(df)
     df = df.drop_duplicates(subset=["customer_id"], keep="first")
     if log:
-        log.add("9. customers: customer_id dublikatlarının silinməsi", before, len(df),
+        log.add("10. customers: customer_id dublikatlarının silinməsi", before, len(df),
                 "təkrar yükləmə; many_to_one merge-i pozurdu")
 
     before_city = df["city"].astype("string")
     df["city"] = normalize_city(df["city"]).astype("string")
     changed_city = int((before_city != df["city"]).sum())
     if log:
-        log.add("10. city -> kanonik 4 şəhər", len(df), len(df),
+        log.add("11. city -> kanonik 4 şəhər", len(df), len(df),
                 "BAKU/baki/' Bakı ' və GANJA/Gence eyni şəhərdir (ardıcıllıq)",
                 affected=changed_city)
 
@@ -216,14 +216,14 @@ def clean_customers(raw: pd.DataFrame, log: CleaningLog | None = None) -> pd.Dat
     df["phone"] = normalize_phone(df["phone"]).astype("string")
     changed_phone = int((before_phone != df["phone"]).sum())
     if log:
-        log.add("11. phone -> +994XXXXXXXXX", len(df), len(df),
+        log.add("12. phone -> +994XXXXXXXXX", len(df), len(df),
                 "üç fərqli format ('+994 50 ', '050-', '(055) ') bir formaya salındı",
                 affected=changed_phone)
 
     df["email"] = df["email"].astype("string").str.strip().str.lower()
     df["email_missing"] = df["email"].isna()
     if log:
-        log.add("12. email: strip + lower, email_missing bayrağı", len(df), len(df),
+        log.add("13. email: strip + lower, email_missing bayrağı", len(df), len(df),
                 "boş e-poçt silinmir, bayraqla işarələnir (4% boşluq)",
                 affected=int(df["email_missing"].sum()))
 
@@ -246,7 +246,7 @@ def merge_orders(orders: pd.DataFrame, customers: pd.DataFrame,
     orphans = int((merged["_merge"] == "left_only").sum())
     merged["city"] = merged["city"].fillna(UNKNOWN_CITY).astype("string")
     if log:
-        log.add("13. orders LEFT JOIN customers (validate, indicator)",
+        log.add("14. orders LEFT JOIN customers (validate, indicator)",
                 before, len(merged),
                 f"{orphans} sifarişin müştərisi tapılmadı -> city='{UNKNOWN_CITY}'",
                 affected=orphans)

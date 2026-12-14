@@ -151,7 +151,7 @@ Tam cədvəl: `reports/pivot_city_month.csv`.
 | Ay + şəhər | **2026-08 / Gəncə** | 47 457.41 AZN |
 
 **Diqqət:** fərqlər kiçikdir və davamlı tendensiya deyil — şəhərlər arasında fərq cəmi 6.4%,
-aylar arasında 19%-dir, tipik pivot xanası isə ~27 500 AZN-dir. Data təsadüfi generasiya
+aylar arasında 19%-dir, tipik pivot xanası isə ~25 000 AZN-dir. Data təsadüfi generasiya
 olunduğu üçün "ən gəlirli" hüceyrələr bir neçə böyük sifarişin nəticəsidir, mövsümilik deyil.
 
 ---

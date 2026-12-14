@@ -8,8 +8,8 @@
 7. gələcək tarixli sətirlərin silinməsi,60733,60618,115,order_date 2026-12-31 tarixindən sonradır (2027 sətirləri)
 8. IQR (1.5) bayrağı — sətir silinmir,60618,60618,3894,"loqnormal paylanmada həssasdır: sərhəd 113 AZN, sətirlərin 6.4%-i bayraqlanır"
 9. ekstrem amount bayrağı (biznes qaydası),60618,60618,85,"10,000 AZN-dən böyük 85 sətir — medianın 303x-i; gəlir hesabatından çıxarılır"
-9. customers: customer_id dublikatlarının silinməsi,2227,2206,21,təkrar yükləmə; many_to_one merge-i pozurdu
-10. city -> kanonik 4 şəhər,2206,2206,1310,BAKU/baki/' Bakı ' və GANJA/Gence eyni şəhərdir (ardıcıllıq)
-11. phone -> +994XXXXXXXXX,2206,2206,2206,"üç fərqli format ('+994 50 ', '050-', '(055) ') bir formaya salındı"
-"12. email: strip + lower, email_missing bayrağı",2206,2206,76,"boş e-poçt silinmir, bayraqla işarələnir (4% boşluq)"
-"13. orders LEFT JOIN customers (validate, indicator)",60618,60618,830,830 sifarişin müştərisi tapılmadı -> city='Naməlum'
+10. customers: customer_id dublikatlarının silinməsi,2227,2206,21,təkrar yükləmə; many_to_one merge-i pozurdu
+11. city -> kanonik 4 şəhər,2206,2206,1310,BAKU/baki/' Bakı ' və GANJA/Gence eyni şəhərdir (ardıcıllıq)
+12. phone -> +994XXXXXXXXX,2206,2206,2206,"üç fərqli format ('+994 50 ', '050-', '(055) ') bir formaya salındı"
+"13. email: strip + lower, email_missing bayrağı",2206,2206,76,"boş e-poçt silinmir, bayraqla işarələnir (4% boşluq)"
+"14. orders LEFT JOIN customers (validate, indicator)",60618,60618,830,830 sifarişin müştərisi tapılmadı -> city='Naməlum'
