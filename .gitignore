@@ -1,0 +1,15 @@
+# Xam data repozitoriyaya yüklənmir (tapşırıq qaydası)
+data/
+*.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# Redaktor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
