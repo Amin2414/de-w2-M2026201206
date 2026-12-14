@@ -27,7 +27,7 @@ Python ilə Data Mühəndisliyi · AzTU · Magistratura · Həftə 2 fərdi tap�
 | Tamamlanmış sifariş | 30 459 |
 | Gəlir (baza, ekstremlər çıxarılaraq) | 1 497 094.89 AZN |
 | 1-ci və 2-ci sifariş arası mediana | 18 gün |
-| pandas / Polars | 0.268 san / 0.059 san → **Polars ~4.5x sürətli** |
+| pandas / Polars | 0.138 san / 0.028 san → **Polars ~4.9x sürətli** |
 
 ## Struktur
 
@@ -45,9 +45,11 @@ Python ilə Data Mühəndisliyi · AzTU · Magistratura · Həftə 2 fərdi tap�
 │   ├── 02_clean.py             # təmizləmə + cleaning_log.csv + keyfiyyət ölçüləri
 │   ├── 03_merge.py             # validate + indicator, dublikat təsiri
 │   ├── 04_analytics.py         # 4(a) pivot, 4(b) mediana, 4(c) top ay/şəhər
-│   └── 05_polars.py            # Polars lazy API + benchmark + explain()
+│   ├── 05_polars.py            # Polars lazy API + benchmark + explain()
+│   ├── proof_output.py         # ekran görüntüsü üçün qısa çıxışlar
+│   └── capture_shots.ps1       # 12 ekran görüntüsünü avtomatik çəkir
 ├── reports/                    # skriptlərin yaratdığı hesabatlar
-└── screenshots/                # whoami + date + ID görünən ekran görüntüləri
+└── screenshots/                # 12 PNG: whoami + tarix + ID görünür
 ```
 
 Xam data (`data/`) repozitoriyaya yüklənmir — `.gitignore`-dadır.

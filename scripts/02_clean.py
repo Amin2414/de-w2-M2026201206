@@ -21,6 +21,9 @@ from pipeline import (  # noqa: E402
     merge_orders, nfc, normalize_city,
 )
 
+pd.set_option("display.width", 200)
+pd.set_option("display.max_columns", 20)
+
 
 def main() -> None:
     log = CleaningLog()
@@ -40,7 +43,8 @@ def main() -> None:
     journal = log.frame()
     journal.to_csv(ROOT / "cleaning_log.csv", index=False, encoding="utf-8-sig")
 
-    print(journal.to_string(index=False))
+    print(journal.drop(columns=["səbəb"]).to_string(index=False))
+    print("(hər addımın səbəbi: cleaning_log.csv -> 'səbəb' sütunu)")
     print(f"\nBaşlanğıc: {start_rows:,} sətir  ->  Son: {len(orders):,} sətir "
           f"({start_rows - len(orders):,} sətir atıldı)")
     print(f"cleaning_log.csv yazıldı ({len(journal)} addım)")

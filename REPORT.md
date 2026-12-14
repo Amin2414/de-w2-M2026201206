@@ -16,7 +16,7 @@
 |---|---|
 | `orders_2026201206.csv` | **61 562 sətir × 5 sütun** (2.2 MB) |
 | `customers_2026201206.jsonl` | **2 227 sətir × 4 sütun** (208 KB) |
-| `orders` yaddaşda | 2.87 MB (`memory_usage(deep=True)`) |
+| `orders` yaddaşda | 3.4 MB (`info()`, `memory_usage(deep=True)`) |
 
 `orders.info()`: `order_id` və `customer_id` → `int64`, `order_date` və `status` → `str`,
 `amount` → `float64` (61 398 non-null, **164 NaN**).
@@ -198,10 +198,15 @@ Polars ilə təmizləmə + 4(a) **tamamilə lazy API** ilə yazıldı (`scan_csv
 
 | Alət | Ölçmələr (san) | Orta |
 |---|---|---|
-| pandas (eager) | 0.274 · 0.265 · 0.264 | **0.268 san** |
-| Polars (lazy + `collect()`) | 0.063 · 0.052 · 0.063 | **0.059 san** |
+| pandas (eager) | 0.138 · 0.135 · 0.141 | **0.138 san** |
+| Polars (lazy + `collect()`) | 0.030 · 0.027 · 0.028 | **0.028 san** |
 
-**Fərq: Polars təxminən 4.5x sürətlidir** (4.52x). Səbəb: çoxnüvəli icra + Arrow yaddaş formatı;
+**Fərq: Polars təxminən 4.9x sürətlidir** (4.87x).
+
+**Ölçmə qeydi:** rəqəmlər maşından və əməliyyat sisteminin fayl keşindən asılıdır.
+Soyuq keşlə eyni skript pandas üçün 0.268 san, Polars üçün 0.059 san verirdi — mütləq
+rəqəmlər dəyişir, **nisbət isə ~4.5–5x aralığında sabit qalır**. Ona görə yuxarıdaki
+cədvəl son (isti keş) ölçmədir, `reports/benchmark.md` isə həmin ölçməni saxlayır. Səbəb: çoxnüvəli icra + Arrow yaddaş formatı;
 `explain(optimized=True)` çıxışında optimallaşdırıcı 7 ayrı `FILTER` addımını **bir**
 predikata birləşdirir, həmçinin projection pushdown edir (`simple π 2/2` — yalnız
 lazım olan sütunlar oxunur). Çıxış: `reports/polars_plan.txt`, müqayisə: `reports/benchmark.md`.

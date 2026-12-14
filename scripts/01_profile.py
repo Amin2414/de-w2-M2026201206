@@ -15,7 +15,7 @@ sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]
 sys.stdout.reconfigure(encoding="utf-8")
 
 from pipeline import (  # noqa: E402
-    CUSTOMERS_RAW, ORDERS_RAW, REPORTS, SID, load_customers_raw, load_orders_raw,
+    CUSTOMERS_RAW, ORDERS_RAW, REPORTS, SID,
 )
 
 pd.set_option("display.width", 120)
@@ -29,8 +29,11 @@ def section(out: io.StringIO, title: str) -> None:
 def main() -> None:
     out = io.StringIO()
 
-    orders = load_orders_raw()
-    customers = load_customers_raw()
+    # Təbii oxuma: pandas tipləri özü təxmin edir (hesabatdaki info() məhz budur).
+    # 'N/A' default na_values ilə NaN olur -> 164 boşluq; gizli mətni isə
+    # aşağıda keep_default_na=False ilə ayrıca sayırıq.
+    orders = pd.read_csv(ORDERS_RAW, encoding="utf-8")
+    customers = pd.read_json(CUSTOMERS_RAW, lines=True)
 
     section(out, f"FƏRDİ DATA — ID {SID}")
     out.write(f"orders_{SID}.csv     : {orders.shape}\n")

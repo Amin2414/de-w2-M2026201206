@@ -15,10 +15,10 @@ Fərq yoxdur: eyni təmizləmə qaydaları, eyni sıra, eyni pivot.
 
 | Alət | Ölçmələr (san) | Orta (san) |
 |---|---|---|
-| pandas (eager, bütün pipeline) | 0.274, 0.265, 0.264 | **0.268** |
-| Polars (lazy plan + `collect()`) | 0.063, 0.052, 0.063 | **0.059** |
+| pandas (eager, bütün pipeline) | 0.138, 0.135, 0.141 | **0.138** |
+| Polars (lazy plan + `collect()`) | 0.030, 0.027, 0.028 | **0.028** |
 
-Nisbət: **4.52x** — bu datada Polars daha sürətli.
+Nisbət: **4.87x** — bu datada Polars daha sürətli.
 
 ## Nəticə
 
