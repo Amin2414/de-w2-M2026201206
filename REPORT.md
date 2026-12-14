@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Ad, soyad | Rahim |
+| Ad, soyad | Amin İsmayılov |
 | Tələbə ID | M2026201206 |
 | Qrup | M656a2 |
 | Data ID | `2026201206` (`python gen_w2.py 2026201206`) |
