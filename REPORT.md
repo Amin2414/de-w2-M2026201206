@@ -4,7 +4,7 @@
 |---|---|
 | Ad, soyad | Rahim |
 | Tələbə ID | M2026201206 |
-| Qrup | M656a |
+| Qrup | M656a2 |
 | Data ID | `2026201206` (`python gen_w2.py 2026201206`) |
 | Hesabat tarixi | 14.12.2026 |
 

@@ -7,7 +7,7 @@ Python ilə Data Mühəndisliyi · AzTU · Magistratura · Həftə 2 fərdi tap�
 |---|---|
 | Ad, soyad | Rahim |
 | Tələbə ID | M2026201206 |
-| Qrup | M656a |
+| Qrup | M656a2 |
 | Data ID (generator) | `2026201206` |
 | Ölçmə tarixi | 14.12.2026 |
 

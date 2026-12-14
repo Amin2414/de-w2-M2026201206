@@ -83,7 +83,7 @@ chcp 65001 > `$null
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 Clear-Host
 Write-Host ('whoami : ' + (whoami))
-Write-Host ('date   : ' + (Get-Date -Format 'dd.MM.yyyy HH:mm:ss') + '    ID: M2026201206    qrup: M656a')
+Write-Host ('date   : ' + (Get-Date -Format 'dd.MM.yyyy HH:mm:ss') + '    ID: M2026201206    qrup: M656a2')
 Write-Host ('mövzu  : $($shot.desc)')
 Write-Host ('-' * 100)
 $($shot.body)
