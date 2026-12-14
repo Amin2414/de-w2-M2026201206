@@ -12,6 +12,7 @@ izah edə bilmədiyim kod mənim işim sayılmır.
 | `scripts/01–05` | skript skeleti, `merge(validate=..., indicator=True)` nümunəsi, Polars lazy zənciri | rəqəmləri yoxladım, səhv addımları düzəltdim |
 | `REPORT.md`, `DECISIONS.md` | mətnin strukturu və redaktəsi | bütün rəqəmlər mənim datamdan, qərarlar mənim |
 | Sənədləşmə | `README.md`, `screenshots/README.md` | — |
+| Ekran görüntüləri | `scripts/capture_shots.ps1`, `scripts/proof_output.py` — real terminal pəncərəsini açıb çəkir (`whoami`, `date`, ID həmin pəncərədədir) | 12 şəklin hər birini açıb yoxladım, kəsilən/xətalı olanları yenidən çəkdirdim |
 
 ## AI-ın səhvləri və mənim düzəlişlərim
 
