@@ -198,10 +198,10 @@ Polars ilə təmizləmə + 4(a) **tamamilə lazy API** ilə yazıldı (`scan_csv
 
 | Alət | Ölçmələr (san) | Orta |
 |---|---|---|
-| pandas (eager) | 0.294 · 0.274 · 0.311 | **0.293 san** |
-| Polars (lazy + `collect()`) | 0.064 · 0.057 · 0.059 | **0.058 san** |
+| pandas (eager) | 0.274 · 0.265 · 0.264 | **0.268 san** |
+| Polars (lazy + `collect()`) | 0.063 · 0.052 · 0.063 | **0.059 san** |
 
-**Fərq: Polars təxminən 5x sürətlidir.** Səbəb: çoxnüvəli icra + Arrow yaddaş formatı;
+**Fərq: Polars təxminən 4.5x sürətlidir** (4.52x). Səbəb: çoxnüvəli icra + Arrow yaddaş formatı;
 `explain(optimized=True)` çıxışında optimallaşdırıcı 7 ayrı `FILTER` addımını **bir**
 predikata birləşdirir, həmçinin projection pushdown edir (`simple π 2/2` — yalnız
 lazım olan sütunlar oxunur). Çıxış: `reports/polars_plan.txt`, müqayisə: `reports/benchmark.md`.

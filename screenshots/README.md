@@ -20,7 +20,7 @@ whoami; Get-Date -Format "dd.MM.yyyy HH:mm"; echo "ID: M2026201206"
 | `07_merge_indicator.png` | `03_merge.py`: 830 tapılmayan müştəri, `validate` xətası |
 | `08_pivot.png` | `04_analytics.py`: şəhər × ay pivot |
 | `09_median_days.png` | 4(b) mediana = 18 gün |
-| `10_polars_benchmark.png` | `05_polars.py`: pandas 0.293 san vs Polars 0.058 san |
+| `10_polars_benchmark.png` | `05_polars.py`: pandas 0.268 san vs Polars 0.059 san |
 | `11_explain.png` | `lf.explain(optimized=True)` çıxışı |
 | `12_git_log.png` | `git log --oneline` (≥6 commit) |
 

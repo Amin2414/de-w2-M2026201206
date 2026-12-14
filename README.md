@@ -27,7 +27,7 @@ Python ilə Data Mühəndisliyi · AzTU · Magistratura · Həftə 2 fərdi tap�
 | Tamamlanmış sifariş | 30 459 |
 | Gəlir (baza, ekstremlər çıxarılaraq) | 1 497 094.89 AZN |
 | 1-ci və 2-ci sifariş arası mediana | 18 gün |
-| pandas / Polars | 0.293 san / 0.058 san → **Polars ~5x sürətli** |
+| pandas / Polars | 0.268 san / 0.059 san → **Polars ~4.5x sürətli** |
 
 ## Struktur
 

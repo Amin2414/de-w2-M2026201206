@@ -145,7 +145,9 @@ def main() -> None:
     print(f"nisbət  : pandas {pd_avg / pl_avg:.2f}x {'yavaş' if pd_avg > pl_avg else 'sürətli'}")
 
     rows = len(pd_wide.to_numpy().ravel())
-    write_benchmark(pd_times, pl_times, pd_avg, pl_avg, max_diff, total_pd, total_pl, rows)
+    size_mb = ORDERS_RAW.stat().st_size / 1024**2
+    write_benchmark(pd_times, pl_times, pd_avg, pl_avg, max_diff, total_pd, total_pl,
+                    rows, pd_wide.shape, size_mb)
 
 
 def pivot_lazy_plan_text() -> str:
@@ -164,7 +166,8 @@ def pivot_lazy_plan_text() -> str:
     )
 
 
-def write_benchmark(pd_times, pl_times, pd_avg, pl_avg, max_diff, total_pd, total_pl, cells) -> None:
+def write_benchmark(pd_times, pl_times, pd_avg, pl_avg, max_diff, total_pd, total_pl,
+                    cells, shape, size_mb) -> None:
     faster = "pandas" if pd_avg < pl_avg else "Polars"
     text = f"""# pandas vs Polars — ID {SID}
 
@@ -172,7 +175,7 @@ def write_benchmark(pd_times, pl_times, pd_avg, pl_avg, max_diff, total_pd, tota
 
 | Yoxlama | Nəticə |
 |---|---|
-| Pivot ölçüsü | {cells} xana |
+| Pivot ölçüsü | {shape[0]} şəhər × {shape[1]} ay = {cells} xana |
 | Maksimum xana fərqi | {max_diff:.6f} AZN |
 | Ümumi gəlir (pandas) | {total_pd:,.2f} AZN |
 | Ümumi gəlir (Polars) | {total_pl:,.2f} AZN |
@@ -194,7 +197,7 @@ Nisbət: **{pd_avg / pl_avg:.2f}x** — bu datada {faster} daha sürətli.
 - Polars `scan_*` + `collect()` modeli ilə planı əvvəl qurur, sonra optimallaşdırıb icra edir;
   `explain(optimized=True)` çıxışında predicate/projection pushdown görünür
   (`reports/polars_plan.txt`).
-- Bu həcmdə (60,618 sətir / 6.2 MB) fərq kiçikdir, çünki data yaddaşa rahat sığır və
+- Bu həcmdə (60 618 sətir / {size_mb:.1f} MB) fərq kiçikdir, çünki data yaddaşa rahat sığır və
   pandas da vektorlaşdırılmış yolla işləyir. Polars-ın üstünlüyü 10-100 milyon sətirdə və
   çoxnüvəli icrada ortaya çıxır.
 """

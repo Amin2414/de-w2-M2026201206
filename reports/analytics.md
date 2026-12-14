@@ -52,6 +52,12 @@ Hesablama: `groupby("customer_id").cumcount()+1` ilə sifariş nömrəsi verildi
 | Şəhər | **Lənkəran** | 393,445.99 AZN |
 | Ay + şəhər | **2026-08 / Gəncə** | 47,457.41 AZN |
 
+⚠️ Şəhərlər arasında fərq kiçikdir: birinci (Lənkəran) ilə ikinci
+(Gəncə) arasında cəmi 6.4% fərq var,
+tipki hüceyrə isə ~24,952 AZN-dir. Yəni generasiya təsadüfi olduğu üçün
+"ən gəlirli" ay/şəhər davamlı tendensiya deyil, bir neçə böyük sifarişin nəticəsidir —
+bunu hesabatda olduğu kimi qeyd etmək lazımdır.
+
 ### Ay üzrə (baza, azalan)
 
   month    amount

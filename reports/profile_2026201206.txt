@@ -11,15 +11,15 @@ orders.info()
 <class 'pandas.DataFrame'>
 RangeIndex: 61562 entries, 0 to 61561
 Data columns (total 5 columns):
- #   Column       Non-Null Count  Dtype  
----  ------       --------------  -----  
- 0   order_id     61562 non-null  int64  
- 1   customer_id  61562 non-null  int64  
- 2   order_date   61562 non-null  str    
- 3   status       61562 non-null  str    
- 4   amount       61398 non-null  float64
-dtypes: float64(1), int64(2), str(2)
-memory usage: 3.4 MB
+ #   Column       Non-Null Count  Dtype
+---  ------       --------------  -----
+ 0   order_id     61562 non-null  str  
+ 1   customer_id  61562 non-null  str  
+ 2   order_date   61562 non-null  str  
+ 3   status       61562 non-null  str  
+ 4   amount       61562 non-null  str  
+dtypes: str(5)
+memory usage: 4.2 MB
 
 ==============================================================================
 customers.info()
@@ -39,11 +39,11 @@ memory usage: 145.9 KB
 ==============================================================================
 orders.isna().sum()
 ==============================================================================
-order_id         0
-customer_id      0
-order_date       0
-status           0
-amount         164
+order_id       0
+customer_id    0
+order_date     0
+status         0
+amount         0
 
 ==============================================================================
 customers.isna().sum()
@@ -90,27 +90,27 @@ customers['phone'] — unikal formatlar (ilk 5)
 ==============================================================================
 orders.sample(15, random_state=1)  # head() aldadır
 ==============================================================================
-       order_id  customer_id  order_date     status  amount
-36249     36045           20  06.01.2026        new   14.93
-121         121          923  05.06.2026  cancelled   99.16
-30601     30427          532  08.04.2026  completed   25.58
-5401       5371         2012  26.05.2026  Completed   94.68
-59861     59517          841  28.04.2026  completed   66.05
-40113     39881         1294  05.11.2026        new   10.33
-44869     44612         1840  24.05.2026        new   28.59
-4185       4161         1400  27.07.2026        new   49.29
-54389     54075          767  17.07.2026  Completed   20.36
-9143       9094         2080  28.01.2026  Completed   13.07
-24919     24775          892  04.08.2026  Completed   30.47
-32325     32142         1102  24.05.2026        new   69.48
-59236     58894         1978  17.08.2026  cancelled   17.83
-48989     48706         2125  01.04.2026  completed  134.38
-34977     34780          531  01.03.2026  completed   19.11
+      order_id customer_id  order_date     status  amount
+36249    36045          20  06.01.2026        new   14.93
+121        121         923  05.06.2026  cancelled   99.16
+30601    30427         532  08.04.2026  completed   25.58
+5401      5371        2012  26.05.2026  Completed   94.68
+59861    59517         841  28.04.2026  completed   66.05
+40113    39881        1294  05.11.2026        new   10.33
+44869    44612        1840  24.05.2026        new   28.59
+4185      4161        1400  27.07.2026        new   49.29
+54389    54075         767  17.07.2026  Completed   20.36
+9143      9094        2080  28.01.2026  Completed   13.07
+24919    24775         892  04.08.2026  Completed   30.47
+32325    32142        1102  24.05.2026        new   69.48
+59236    58894        1978  17.08.2026  cancelled   17.83
+48989    48706        2125  01.04.2026  completed  134.38
+34977    34780         531  01.03.2026  completed   19.11
 
 ==============================================================================
 ŞÜBHƏLİ MƏQAMLAR (ilk baxış)
 ==============================================================================
-1) amount sütunu object tipindədir: 0 sətirdə 'N/A' mətni var (keep_default_na=False ilə 164 ədəd 'N/A' görünür) — bütün sütun rəqəm kimi oxunmur.
+1) amount sütununda 164 sətir 'N/A' mətnidir; pandas onu default na_values siyahısı ilə səssizcə NaN-a çevirdi (isna().sum() = 0). Sütun rəqəm görünür, amma gizli boşluq var — keep_default_na=False ilə 164 'N/A' görünür.
 2) status sütununda 'Completed' (15590 sətir) və 'completed' (15346 sətir) ayrı-ayrı dəyərlərdir — eyni statusun iki yazılışı.
 3) customers.city sütununda 4 şəhər üçün 11 fərqli yazılış var (BAKU, baki, ' Bakı ', GANJA, Gence, Sumgait, Lankaran) — ardıcıllıq pozuntusu.
 4) order_id üzrə 356 dublikat, customer_id üzrə 21 dublikat sətir var.
